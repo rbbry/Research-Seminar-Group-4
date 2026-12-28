@@ -30,3 +30,7 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 | CP-SAT uses one worker, a fixed seed and a fixed OR-Tools version | Several workers would give different schedules in every run. |
 | Time limit for the deterministic optimisation: 60 s | The published optimum is reached for all 480 instances; only `j3029_3` stays unproven. |
 | Solver schedules are rebuilt with the serial SGS in the same order | Closes idle gaps that CP-SAT leaves when they do not affect the makespan. |
+| Durations are continuous, not rounded | Rounding would shift the mean of short activities. |
+| Training, test and validation scenarios have separate seed streams; validation is only for choosing search settings | Test scenarios stay unseen until the final comparison. |
+| The three variability levels use the same uniform random numbers | Levels can be compared pairwise and do not differ by chance. |
+| Resource flow: take units first from activities that already come before, then from the one that finishes first | Adds few new dependencies and leaves slack; several flows are possible, so one fixed rule is used for all approaches. |

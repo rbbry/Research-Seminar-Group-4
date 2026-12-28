@@ -7,7 +7,10 @@ name = "rcpsp"
 version = "0.1.0"
 description = "Baseline schedules for the RCPSP under uncertain activity durations"
 requires-python = ">=3.11"
-dependencies = ["ortools==9.15.6755"]  # fixed version, so everyone gets the same schedules
+dependencies = [
+    "ortools==9.15.6755",  # fixed version, so everyone gets the same schedules
+    "numpy>=2.0",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

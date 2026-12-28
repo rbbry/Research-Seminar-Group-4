@@ -35,8 +35,8 @@ Results are written to `results/`.
 |---|---|---|
 | 1 | Data and feasibility: `instance.py`, `feasibility.py` | done |
 | 2 | Deterministic optimisation: `sgs.py`, `deterministic.py` | done |
-| 3 | Scenarios, resource flow and simulator | next |
-| 4 | Stochastic optimisation (SAA) and robust optimisation (budget Γ) | |
+| 3 | Scenarios, resource flow, simulator: `scenarios.py`, `resource_flow.py`, `simulator.py` | done |
+| 4 | Stochastic optimisation (SAA) and robust optimisation (budget Γ) | next |
 | 5 | Experiment runner and evaluation | |
 
 An earlier draft of phases 2 to 5 is in the git history (commit `2928042`).
