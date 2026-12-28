@@ -14,12 +14,12 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 | Training scenarios: 500 | Confirmed 28 Dec 2026. Overfits less than 100, little extra time (`results/search_effort.csv`). |
 | Budget Γ: 2, 5, 10 | Confirmed 28 Dec 2026. Low, medium and high protection for 30 activities. |
 
-## Open: proposed defaults, not used before the group agrees
+## Open: proposed defaults for the full experiment
 
 | Item | Proposal | Reason |
 |---|---|---|
 | Number of instances | 48 | One per J30 parameter setting, so all settings count equally. |
-| Deadline margin | 10% | Default in `CLAUDE.md`; at high variability it is very tight, so ask the supervisor. |
+| Deadline margin | 10% (used in the pilot) | Default in `CLAUDE.md`; at high variability it is very tight, so ask the supervisor. |
 
 ## To discuss with the supervisor
 
@@ -48,3 +48,7 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 | Both searches start from the deterministic schedule | The result can never be worse than it on the approach's own objective. |
 | Tie-breakers: SAA expected tardiness, then planned makespan; Γ planned makespan | The brief fixes them for SAA; for Γ the shorter plan is the natural choice. |
 | The search has its own seed stream | Its random moves are independent of all scenarios. |
+| Pilot instances: `j301_1`, `j3013_1`, `j3025_1`, `j3037_1`, `j3048_1` | Spread over the 48 parameter settings. |
+| Wilcoxon tests: SAA and every Γ against deterministic, SAA against every Γ; Holm correction within each metric and level | Several tests at once would otherwise produce chance findings. |
+| Mean start-time deviation is averaged over the 30 real activities | The dummies are not activities. |
+| Computation time of SAA and Γ is the search only | Both also need the deterministic schedule first; add its time for the total. |

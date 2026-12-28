@@ -1,0 +1,18 @@
+# Full experiment: one instance per J30 parameter setting, all variability levels.
+instances: one_per_setting    # j301_1, j302_1, ..., j3048_1
+levels: [low, medium, high]
+
+gammas: [2, 5, 10]            # budget Γ of the robust optimisation
+high_quantile: 0.9            # upper deviation at high variability: quantile of Exp(d)
+
+deadline_margin: 0.10         # deadline = makespan of the deterministic optimisation + 10%
+n_training_scenarios: 500
+n_test_scenarios: 1000
+scenario_seed: 2026
+
+deterministic_time_limit_s: 60
+deterministic_seed: 1
+
+search_schedules: 5000        # search budget, the same for SAA and robust optimisation
+search_time_limit_s: 60       # safety cap; a warning appears if it is ever reached
+search_seed: 1

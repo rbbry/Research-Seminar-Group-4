@@ -10,6 +10,10 @@ requires-python = ">=3.11"
 dependencies = [
     "ortools==9.15.6755",  # fixed version, so everyone gets the same schedules
     "numpy>=2.0",
+    "pyyaml>=6.0",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
 ]
 
 [project.optional-dependencies]

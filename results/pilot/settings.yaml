@@ -1,0 +1,22 @@
+instances:
+- j301_1
+- j3013_1
+- j3025_1
+- j3037_1
+- j3048_1
+levels:
+- medium
+gammas:
+- 2
+- 5
+- 10
+high_quantile: 0.9
+deadline_margin: 0.1
+n_training_scenarios: 500
+n_test_scenarios: 1000
+scenario_seed: 2026
+deterministic_time_limit_s: 60
+deterministic_seed: 1
+search_schedules: 5000
+search_time_limit_s: 60
+search_seed: 1

@@ -1,0 +1,18 @@
+# Pilot: checks the whole pipeline on 5 instances and one variability level.
+instances: [j301_1, j3013_1, j3025_1, j3037_1, j3048_1]
+levels: [medium]
+
+gammas: [2, 5, 10]            # budget Γ of the robust optimisation
+high_quantile: 0.9            # upper deviation at high variability: quantile of Exp(d)
+
+deadline_margin: 0.10         # deadline = makespan of the deterministic optimisation + 10%
+n_training_scenarios: 500
+n_test_scenarios: 1000
+scenario_seed: 2026
+
+deterministic_time_limit_s: 60
+deterministic_seed: 1
+
+search_schedules: 5000        # search budget, the same for SAA and robust optimisation
+search_time_limit_s: 60       # safety cap; a warning appears if it is ever reached
+search_seed: 1
