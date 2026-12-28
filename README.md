@@ -20,13 +20,22 @@ pytest
 
 On Windows, replace the first two lines with `py -m venv .venv` and `.venv\Scripts\activate`.
 
+## Run
+
+```bash
+python scripts/validate_deterministic.py         # first 20 instances against the published optima
+python scripts/validate_deterministic.py --all   # all 480 instances, about 2 minutes
+```
+
+Results are written to `results/`.
+
 ## Status
 
 | Phase | Content | Status |
 |---|---|---|
 | 1 | Data and feasibility: `instance.py`, `feasibility.py` | done |
-| 2 | Deterministic optimisation | next |
-| 3 | Scenarios, resource flow and simulator | |
+| 2 | Deterministic optimisation: `sgs.py`, `deterministic.py` | done |
+| 3 | Scenarios, resource flow and simulator | next |
 | 4 | Stochastic optimisation (SAA) and robust optimisation (budget Γ) | |
 | 5 | Experiment runner and evaluation | |
 

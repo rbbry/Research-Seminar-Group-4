@@ -27,3 +27,6 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 |---|---|
 | Activities are numbered from 0 (PSPLIB job 1 is activity 0) | Matches Python lists; the dummies are the first and the last activity. |
 | PSPLIB files are downloaded, not stored in the repository | They are not ours to publish; checksums make sure everyone uses the same files. |
+| CP-SAT uses one worker, a fixed seed and a fixed OR-Tools version | Several workers would give different schedules in every run. |
+| Time limit for the deterministic optimisation: 60 s | The published optimum is reached for all 480 instances; only `j3029_3` stays unproven. |
+| Solver schedules are rebuilt with the serial SGS in the same order | Closes idle gaps that CP-SAT leaves when they do not affect the makespan. |
