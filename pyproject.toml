@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rcpsp"
+version = "0.1.0"
+description = "RCPSP under uncertain activity durations: deterministic, stochastic and robust scheduling"
+requires-python = ">=3.11"
+dependencies = ["ortools==9.15.6755", "numpy>=2.0", "pandas>=2.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

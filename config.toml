@@ -1,0 +1,25 @@
+# All experiment settings, so every approach runs under identical conditions.
+# Items marked * are still to be confirmed (docs/decisions.md).
+
+[solver]
+time_limit_s = 60      # per instance, deterministic optimisation only
+seed = 1
+workers = 1            # keeps runs reproducible; instances run in parallel instead
+
+[search]               # genetic algorithm, the same effort for SAA and robust optimisation
+n_schedules = 5000     # * per search; a count, not a time, so results are reproducible
+seed = 1
+
+[robust]
+gammas = [2, 5, 10]    # *
+high_quantile = 0.9    # * maximum duration assumed for Exp(d), which has none
+
+[scenarios]
+levels = ["low", "medium", "high"]
+n_train = 500          # * see results/search_effort.csv
+n_test = 1000
+seed = 2026
+
+[evaluation]
+deadline_factor = 1.10 # * times the makespan of the deterministic optimisation
+extra_deadline_factors = [1.30, 1.50]  # * evaluated in addition
