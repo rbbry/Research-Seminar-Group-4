@@ -11,15 +11,25 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 | Search budget: 5,000 generated schedules, time limit as a safety cap, same for SAA and Γ | A pure time limit would give different results on different computers. |
 | Upper deviations: low √d, medium d, high 90% quantile of Exp(d) | Low and medium have a true maximum; Exp(d) has none, so a quantile replaces it. |
 | Extra plot: on-time probability vs deadline margin | Planned makespans barely differ, because all approaches plan with nominal durations. |
+| Training scenarios: 500 | Confirmed 28 Dec 2026. Overfits less than 100, little extra time (`results/search_effort.csv`). |
+| Budget Γ: 2, 5, 10 | Confirmed 28 Dec 2026. Low, medium and high protection for 30 activities. |
 
 ## Open: proposed defaults, not used before the group agrees
 
 | Item | Proposal | Reason |
 |---|---|---|
-| Number of training scenarios | 500 | A first check on separate validation scenarios was slightly better than with 100, at little extra time. |
-| Budget Γ | 2, 5, 10 | Low, medium and high protection for 30 activities. |
 | Number of instances | 48 | One per J30 parameter setting, so all settings count equally. |
 | Deadline margin | 10% | Default in `CLAUDE.md`; at high variability it is very tight, so ask the supervisor. |
+
+## To discuss with the supervisor
+
+- **Robust optimisation often returns the deterministic schedule.** In a check on 48 instances at medium
+  and high variability (1,500 schedules per search), this happened in 32 to 42 instances, depending on
+  level and Γ. In about half of these cases a lower bound proves that no schedule has a better worst
+  case. All approaches plan with nominal durations, so robust optimisation can only change the order of
+  activities, not add buffers.
+- **The 10% deadline is tight.** At medium and high variability most scenarios are late with every
+  approach (`results/search_effort.csv`).
 
 ## Technical choices
 
@@ -34,3 +44,7 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 | Training, test and validation scenarios have separate seed streams; validation is only for choosing search settings | Test scenarios stay unseen until the final comparison. |
 | The three variability levels use the same uniform random numbers | Levels can be compared pairwise and do not differ by chance. |
 | Resource flow: take units first from activities that already come before, then from the one that finishes first | Adds few new dependencies and leaves slack; several flows are possible, so one fixed rule is used for all approaches. |
+| Search: genetic algorithm over activity lists, the same for SAA and Γ; only the score differs | Two approaches with different searches could not be compared fairly. |
+| Both searches start from the deterministic schedule | The result can never be worse than it on the approach's own objective. |
+| Tie-breakers: SAA expected tardiness, then planned makespan; Γ planned makespan | The brief fixes them for SAA; for Γ the shorter plan is the natural choice. |
+| The search has its own seed stream | Its random moves are independent of all scenarios. |
