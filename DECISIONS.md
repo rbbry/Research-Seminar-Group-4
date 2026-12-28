@@ -21,8 +21,9 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 - **Robust optimisation often returns the deterministic schedule**, in 32 to 42 of 48 instances
   depending on level and Γ (`results/full/`). In an earlier check at medium and high variability
   (1,500 schedules per search), a lower bound proved for about half of these cases that no schedule has
-  a better worst case. All approaches plan with nominal durations, so robust optimisation can only
-  change the order of activities, not add buffers.
+  a better worst case. Only another order of activities or another resource flow can improve the
+  makespan. Buffers cannot: under the railway rule, a later planned start never makes the project end
+  earlier.
 - **The 10% deadline is tight.** The on-time probability is about 70% at low, but only 17% to 20% at
   medium and 12% to 14% at high variability, whatever the approach.
 

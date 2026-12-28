@@ -119,9 +119,10 @@ reported. The Holm correction accounts for the number of comparisons.
 
 ## 5. Limits
 
-- All approaches plan with nominal durations. They can choose a different order of activities, but do
-  not add buffers. Planned makespans therefore differ little, and robust optimisation often returns the
-  deterministic schedule.
+- SAA and robust optimisation can only improve the makespan through another order of activities or
+  another resource flow. Planned makespans therefore differ little, and robust optimisation often returns
+  the deterministic schedule. Buffers would not change this: under the railway rule, a later planned
+  start never makes the project end earlier. They would only make start times more stable.
 - SAA is optimised for the 10% deadline only. The curve for other deadlines shows how that one schedule
   performs, not the best schedule for each deadline.
 - Several resource flows fit the same schedule. One fixed rule is used, not the best flow.
