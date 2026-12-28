@@ -34,7 +34,7 @@ PLOT_MARGINS = tuple(range(0, 101, 5))
 
 @dataclass(frozen=True)
 class Run:
-    """One row of the results. `gamma` is empty except for the robust optimisation."""
+    """One row of the results. `gamma` is empty except for the adjustable robust optimisation."""
 
     instance: str
     level: str

@@ -17,13 +17,17 @@ METRICS = {
     "mean_start_time_deviation": "Mean start-time deviation",
     "computation_time_s": "Computation time (s)",
 }
-TESTED = ("on_time_probability", "expected_tardiness", "planned_makespan")
+TESTED = tuple(m for m in METRICS if m != "computation_time_s")  # every measure of schedule quality
 
 
 def load_runs(path: str | Path) -> pd.DataFrame:
     """Results with one readable label for each approach."""
     runs = pd.read_csv(path, dtype={"gamma": "Int64"})
-    names = {"deterministic": "Deterministic", "stochastic": "Stochastic (SAA)", "robust": "Robust"}
+    names = {
+        "deterministic": "Deterministic",
+        "stochastic": "Stochastic (SAA)",
+        "robust": "Adjustable robust",
+    }
     runs["label"] = [
         names[a] + ("" if pd.isna(g) else f" (Γ = {g})") for a, g in zip(runs["approach"], runs["gamma"])
     ]
@@ -75,7 +79,7 @@ def wilcoxon_table(runs: pd.DataFrame) -> pd.DataFrame:
     for level in runs["level"].unique():
         for metric in TESTED:
             wide = runs[runs["level"] == level].pivot(index="instance", columns="label", values=metric)
-            robust = [c for c in wide if c.startswith("Robust")]
+            robust = [c for c in wide if c.startswith("Adjustable robust")]
             robust.sort(key=lambda label: int(label.split("= ")[1].rstrip(")")))
             pairs = [("Stochastic (SAA)", "Deterministic")]
             pairs += [(r, "Deterministic") for r in robust]

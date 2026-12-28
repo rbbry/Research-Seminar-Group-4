@@ -1,64 +1,127 @@
 Level,Metric,First,Second,Mean difference,Instances,Instances that differ,p,p (Holm)
 low,On-time probability,Stochastic (SAA),Deterministic,0.05721,48,30,2.125e-06,1.211e-05
-low,On-time probability,Robust (Γ = 2),Deterministic,0.009771,48,6,0.0625,0.0625
-low,On-time probability,Robust (Γ = 5),Deterministic,0.01088,48,10,0.01172,0.03516
-low,On-time probability,Robust (Γ = 10),Deterministic,0.02079,48,16,0.02139,0.04279
-low,On-time probability,Stochastic (SAA),Robust (Γ = 2),0.04744,48,31,1.576e-06,1.103e-05
-low,On-time probability,Stochastic (SAA),Robust (Γ = 5),0.04633,48,29,3.159e-06,1.264e-05
-low,On-time probability,Stochastic (SAA),Robust (Γ = 10),0.03642,48,30,2.018e-06,1.211e-05
+low,On-time probability,Adjustable robust (Γ = 2),Deterministic,0.009771,48,6,0.0625,0.0625
+low,On-time probability,Adjustable robust (Γ = 5),Deterministic,0.01088,48,10,0.01172,0.03516
+low,On-time probability,Adjustable robust (Γ = 10),Deterministic,0.02079,48,16,0.02139,0.04279
+low,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 2),0.04744,48,31,1.576e-06,1.103e-05
+low,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 5),0.04633,48,29,3.159e-06,1.264e-05
+low,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 10),0.03642,48,30,2.018e-06,1.211e-05
 low,Expected tardiness,Stochastic (SAA),Deterministic,-0.1682,48,30,5.588e-09,3.912e-08
-low,Expected tardiness,Robust (Γ = 2),Deterministic,-0.03266,48,6,0.0625,0.07727
-low,Expected tardiness,Robust (Γ = 5),Deterministic,-0.04007,48,10,0.01953,0.05859
-low,Expected tardiness,Robust (Γ = 10),Deterministic,-0.06425,48,16,0.03864,0.07727
-low,Expected tardiness,Stochastic (SAA),Robust (Γ = 2),-0.1355,48,31,6.519e-09,3.912e-08
-low,Expected tardiness,Stochastic (SAA),Robust (Γ = 5),-0.1281,48,29,1.863e-08,9.313e-08
-low,Expected tardiness,Stochastic (SAA),Robust (Γ = 10),-0.1039,48,30,6.147e-08,2.459e-07
+low,Expected tardiness,Adjustable robust (Γ = 2),Deterministic,-0.03266,48,6,0.0625,0.07727
+low,Expected tardiness,Adjustable robust (Γ = 5),Deterministic,-0.04007,48,10,0.01953,0.05859
+low,Expected tardiness,Adjustable robust (Γ = 10),Deterministic,-0.06425,48,16,0.03864,0.07727
+low,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 2),-0.1355,48,31,6.519e-09,3.912e-08
+low,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 5),-0.1281,48,29,1.863e-08,9.313e-08
+low,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 10),-0.1039,48,30,6.147e-08,2.459e-07
 low,Planned makespan,Stochastic (SAA),Deterministic,0.125,48,4,0.125,0.875
-low,Planned makespan,Robust (Γ = 2),Deterministic,0,48,0,1,1
-low,Planned makespan,Robust (Γ = 5),Deterministic,0,48,0,1,1
-low,Planned makespan,Robust (Γ = 10),Deterministic,0.08333,48,3,0.25,1
-low,Planned makespan,Stochastic (SAA),Robust (Γ = 2),0.125,48,4,0.125,0.875
-low,Planned makespan,Stochastic (SAA),Robust (Γ = 5),0.125,48,4,0.125,0.875
-low,Planned makespan,Stochastic (SAA),Robust (Γ = 10),0.04167,48,5,0.8125,1
+low,Planned makespan,Adjustable robust (Γ = 2),Deterministic,0,48,0,1,1
+low,Planned makespan,Adjustable robust (Γ = 5),Deterministic,0,48,0,1,1
+low,Planned makespan,Adjustable robust (Γ = 10),Deterministic,0.08333,48,3,0.25,1
+low,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 2),0.125,48,4,0.125,0.875
+low,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 5),0.125,48,4,0.125,0.875
+low,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 10),0.04167,48,5,0.8125,1
+low,Expected makespan,Stochastic (SAA),Deterministic,-0.4439,48,31,1.304e-08,9.127e-08
+low,Expected makespan,Adjustable robust (Γ = 2),Deterministic,-0.08433,48,6,0.0625,0.125
+low,Expected makespan,Adjustable robust (Γ = 5),Deterministic,-0.08344,48,10,0.06445,0.125
+low,Expected makespan,Adjustable robust (Γ = 10),Deterministic,-0.1554,48,16,0.02139,0.06418
+low,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 2),-0.3595,48,32,1.537e-08,9.22e-08
+low,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 5),-0.3604,48,30,3.539e-08,1.77e-07
+low,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 10),-0.2884,48,31,1.276e-07,5.104e-07
+low,90th percentile makespan,Stochastic (SAA),Deterministic,-0.4854,48,29,7.451e-09,5.215e-08
+low,90th percentile makespan,Adjustable robust (Γ = 2),Deterministic,-0.09405,48,6,0.0625,0.0625
+low,90th percentile makespan,Adjustable robust (Γ = 5),Deterministic,-0.1099,48,10,0.003906,0.01172
+low,90th percentile makespan,Adjustable robust (Γ = 10),Deterministic,-0.1804,48,16,0.0155,0.03101
+low,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 2),-0.3914,48,30,9.313e-09,5.588e-08
+low,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 5),-0.3755,48,28,1.49e-08,7.451e-08
+low,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 10),-0.305,48,29,7.078e-08,2.831e-07
+low,Mean start-time deviation,Stochastic (SAA),Deterministic,-0.1681,48,31,1.574e-07,9.444e-07
+low,Mean start-time deviation,Adjustable robust (Γ = 2),Deterministic,-0.02521,48,6,0.2188,0.2188
+low,Mean start-time deviation,Adjustable robust (Γ = 5),Deterministic,-0.04089,48,10,0.02734,0.05469
+low,Mean start-time deviation,Adjustable robust (Γ = 10),Deterministic,-0.09259,48,16,0.0001526,0.0006104
+low,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 2),-0.1429,48,32,6.38e-08,4.466e-07
+low,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 5),-0.1272,48,30,7.994e-06,3.997e-05
+low,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 10),-0.07549,48,31,0.0007017,0.002105
 medium,On-time probability,Stochastic (SAA),Deterministic,0.02619,48,31,1.358e-06,9.052e-06
-medium,On-time probability,Robust (Γ = 2),Deterministic,0.003875,48,7,0.125,0.375
-medium,On-time probability,Robust (Γ = 5),Deterministic,-0.0005833,48,12,0.8057,1
-medium,On-time probability,Robust (Γ = 10),Deterministic,0.0008542,48,6,0.5625,1
-medium,On-time probability,Stochastic (SAA),Robust (Γ = 2),0.02231,48,31,1.358e-06,9.052e-06
-medium,On-time probability,Stochastic (SAA),Robust (Γ = 5),0.02677,48,31,1.293e-06,9.052e-06
-medium,On-time probability,Stochastic (SAA),Robust (Γ = 10),0.02533,48,31,1.294e-06,9.052e-06
+medium,On-time probability,Adjustable robust (Γ = 2),Deterministic,0.003875,48,7,0.125,0.375
+medium,On-time probability,Adjustable robust (Γ = 5),Deterministic,-0.0005833,48,12,0.8057,1
+medium,On-time probability,Adjustable robust (Γ = 10),Deterministic,0.0008542,48,6,0.5625,1
+medium,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 2),0.02231,48,31,1.358e-06,9.052e-06
+medium,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 5),0.02677,48,31,1.293e-06,9.052e-06
+medium,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 10),0.02533,48,31,1.294e-06,9.052e-06
 medium,Expected tardiness,Stochastic (SAA),Deterministic,-0.8263,48,32,4.657e-10,3.26e-09
-medium,Expected tardiness,Robust (Γ = 2),Deterministic,-0.1496,48,7,0.04688,0.1406
-medium,Expected tardiness,Robust (Γ = 5),Deterministic,-0.03759,48,12,0.4238,0.625
-medium,Expected tardiness,Robust (Γ = 10),Deterministic,-0.07704,48,6,0.3125,0.625
-medium,Expected tardiness,Stochastic (SAA),Robust (Γ = 2),-0.6767,48,32,4.657e-10,3.26e-09
-medium,Expected tardiness,Stochastic (SAA),Robust (Γ = 5),-0.7887,48,32,1.537e-08,6.147e-08
-medium,Expected tardiness,Stochastic (SAA),Robust (Γ = 10),-0.7492,48,32,9.313e-10,4.657e-09
+medium,Expected tardiness,Adjustable robust (Γ = 2),Deterministic,-0.1496,48,7,0.04688,0.1406
+medium,Expected tardiness,Adjustable robust (Γ = 5),Deterministic,-0.03759,48,12,0.4238,0.625
+medium,Expected tardiness,Adjustable robust (Γ = 10),Deterministic,-0.07704,48,6,0.3125,0.625
+medium,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 2),-0.6767,48,32,4.657e-10,3.26e-09
+medium,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 5),-0.7887,48,32,1.537e-08,6.147e-08
+medium,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 10),-0.7492,48,32,9.313e-10,4.657e-09
 medium,Planned makespan,Stochastic (SAA),Deterministic,0.4583,48,14,0.0006685,0.004011
-medium,Planned makespan,Robust (Γ = 2),Deterministic,0.02083,48,1,1,1
-medium,Planned makespan,Robust (Γ = 5),Deterministic,0.1667,48,5,0.0625,0.1875
-medium,Planned makespan,Robust (Γ = 10),Deterministic,0.1042,48,2,0.5,1
-medium,Planned makespan,Stochastic (SAA),Robust (Γ = 2),0.4375,48,13,0.0002441,0.001709
-medium,Planned makespan,Stochastic (SAA),Robust (Γ = 5),0.2917,48,15,0.03577,0.1431
-medium,Planned makespan,Stochastic (SAA),Robust (Γ = 10),0.3542,48,15,0.006788,0.03394
+medium,Planned makespan,Adjustable robust (Γ = 2),Deterministic,0.02083,48,1,1,1
+medium,Planned makespan,Adjustable robust (Γ = 5),Deterministic,0.1667,48,5,0.0625,0.1875
+medium,Planned makespan,Adjustable robust (Γ = 10),Deterministic,0.1042,48,2,0.5,1
+medium,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 2),0.4375,48,13,0.0002441,0.001709
+medium,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 5),0.2917,48,15,0.03577,0.1431
+medium,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 10),0.3542,48,15,0.006788,0.03394
+medium,Expected makespan,Stochastic (SAA),Deterministic,-0.9028,48,32,4.657e-10,3.26e-09
+medium,Expected makespan,Adjustable robust (Γ = 2),Deterministic,-0.1608,48,7,0.04688,0.1406
+medium,Expected makespan,Adjustable robust (Γ = 5),Deterministic,-0.02897,48,12,0.5186,0.625
+medium,Expected makespan,Adjustable robust (Γ = 10),Deterministic,-0.07695,48,6,0.3125,0.625
+medium,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 2),-0.742,48,32,4.657e-10,3.26e-09
+medium,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 5),-0.8739,48,32,1.164e-08,4.657e-08
+medium,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 10),-0.8259,48,32,4.657e-10,3.26e-09
+medium,90th percentile makespan,Stochastic (SAA),Deterministic,-0.9032,48,32,3.548e-07,2.484e-06
+medium,90th percentile makespan,Adjustable robust (Γ = 2),Deterministic,-0.2147,48,7,0.07812,0.2344
+medium,90th percentile makespan,Adjustable robust (Γ = 5),Deterministic,-0.1341,48,12,0.2036,0.3125
+medium,90th percentile makespan,Adjustable robust (Γ = 10),Deterministic,-0.1335,48,6,0.1562,0.3125
+medium,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 2),-0.6886,48,32,2.664e-06,1.598e-05
+medium,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 5),-0.7691,48,31,2.825e-05,0.000113
+medium,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 10),-0.7698,48,32,9.903e-06,4.951e-05
+medium,Mean start-time deviation,Stochastic (SAA),Deterministic,-0.4154,48,32,2.561e-08,1.793e-07
+medium,Mean start-time deviation,Adjustable robust (Γ = 2),Deterministic,-0.04701,48,7,0.07812,0.1562
+medium,Mean start-time deviation,Adjustable robust (Γ = 5),Deterministic,-0.07396,48,12,0.04248,0.1274
+medium,Mean start-time deviation,Adjustable robust (Γ = 10),Deterministic,-0.04878,48,6,0.3125,0.3125
+medium,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 2),-0.3684,48,32,1.178e-07,7.069e-07
+medium,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 5),-0.3414,48,32,6.795e-06,2.718e-05
+medium,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 10),-0.3666,48,32,1.288e-06,6.438e-06
 high,On-time probability,Stochastic (SAA),Deterministic,0.01065,48,33,2.185e-05,0.0001311
-high,On-time probability,Robust (Γ = 2),Deterministic,0.002563,48,11,0.03418,0.1025
-high,On-time probability,Robust (Γ = 5),Deterministic,-0.0007292,48,15,0.887,1
-high,On-time probability,Robust (Γ = 10),Deterministic,0.0005,48,9,0.6797,1
-high,On-time probability,Stochastic (SAA),Robust (Γ = 2),0.008083,48,33,0.0004596,0.001838
-high,On-time probability,Stochastic (SAA),Robust (Γ = 5),0.01138,48,34,8.039e-06,5.627e-05
-high,On-time probability,Stochastic (SAA),Robust (Γ = 10),0.01015,48,33,3.118e-05,0.0001559
+high,On-time probability,Adjustable robust (Γ = 2),Deterministic,0.002563,48,11,0.03418,0.1025
+high,On-time probability,Adjustable robust (Γ = 5),Deterministic,-0.0007292,48,15,0.887,1
+high,On-time probability,Adjustable robust (Γ = 10),Deterministic,0.0005,48,9,0.6797,1
+high,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 2),0.008083,48,33,0.0004596,0.001838
+high,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 5),0.01138,48,34,8.039e-06,5.627e-05
+high,On-time probability,Stochastic (SAA),Adjustable robust (Γ = 10),0.01015,48,33,3.118e-05,0.0001559
 high,Expected tardiness,Stochastic (SAA),Deterministic,-0.9637,48,34,2.369e-07,1.658e-06
-high,Expected tardiness,Robust (Γ = 2),Deterministic,-0.2375,48,11,0.02441,0.07324
-high,Expected tardiness,Robust (Γ = 5),Deterministic,-0.033,48,16,0.2744,0.2744
-high,Expected tardiness,Robust (Γ = 10),Deterministic,-0.1576,48,9,0.03906,0.07812
-high,Expected tardiness,Stochastic (SAA),Robust (Γ = 2),-0.7261,48,34,1.911e-05,7.643e-05
-high,Expected tardiness,Stochastic (SAA),Robust (Γ = 5),-0.9306,48,35,3.338e-07,1.669e-06
-high,Expected tardiness,Stochastic (SAA),Robust (Γ = 10),-0.8061,48,34,2.765e-07,1.659e-06
+high,Expected tardiness,Adjustable robust (Γ = 2),Deterministic,-0.2375,48,11,0.02441,0.07324
+high,Expected tardiness,Adjustable robust (Γ = 5),Deterministic,-0.033,48,16,0.2744,0.2744
+high,Expected tardiness,Adjustable robust (Γ = 10),Deterministic,-0.1576,48,9,0.03906,0.07812
+high,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 2),-0.7261,48,34,1.911e-05,7.643e-05
+high,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 5),-0.9306,48,35,3.338e-07,1.669e-06
+high,Expected tardiness,Stochastic (SAA),Adjustable robust (Γ = 10),-0.8061,48,34,2.765e-07,1.659e-06
 high,Planned makespan,Stochastic (SAA),Deterministic,0.7083,48,18,0.0001514,0.00106
-high,Planned makespan,Robust (Γ = 2),Deterministic,0.0625,48,3,0.25,0.5
-high,Planned makespan,Robust (Γ = 5),Deterministic,0.1667,48,5,0.0625,0.1875
-high,Planned makespan,Robust (Γ = 10),Deterministic,0.1458,48,3,0.25,0.5
-high,Planned makespan,Stochastic (SAA),Robust (Γ = 2),0.6458,48,16,0.0003524,0.002114
-high,Planned makespan,Stochastic (SAA),Robust (Γ = 5),0.5417,48,17,0.003091,0.01546
-high,Planned makespan,Stochastic (SAA),Robust (Γ = 10),0.5625,48,20,0.003421,0.01546
+high,Planned makespan,Adjustable robust (Γ = 2),Deterministic,0.0625,48,3,0.25,0.5
+high,Planned makespan,Adjustable robust (Γ = 5),Deterministic,0.1667,48,5,0.0625,0.1875
+high,Planned makespan,Adjustable robust (Γ = 10),Deterministic,0.1458,48,3,0.25,0.5
+high,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 2),0.6458,48,16,0.0003524,0.002114
+high,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 5),0.5417,48,17,0.003091,0.01546
+high,Planned makespan,Stochastic (SAA),Adjustable robust (Γ = 10),0.5625,48,20,0.003421,0.01546
+high,Expected makespan,Stochastic (SAA),Deterministic,-0.9781,48,34,3.219e-07,1.935e-06
+high,Expected makespan,Adjustable robust (Γ = 2),Deterministic,-0.2439,48,11,0.02441,0.07324
+high,Expected makespan,Adjustable robust (Γ = 5),Deterministic,-0.02578,48,16,0.2744,0.2744
+high,Expected makespan,Adjustable robust (Γ = 10),Deterministic,-0.1538,48,9,0.03906,0.07812
+high,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 2),-0.7342,48,34,4.236e-05,0.0001694
+high,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 5),-0.9524,48,35,3.839e-07,1.935e-06
+high,Expected makespan,Stochastic (SAA),Adjustable robust (Γ = 10),-0.8243,48,34,2.765e-07,1.935e-06
+high,90th percentile makespan,Stochastic (SAA),Deterministic,-1.347,48,33,1.158e-06,8.103e-06
+high,90th percentile makespan,Adjustable robust (Γ = 2),Deterministic,-0.3434,48,11,0.01855,0.05566
+high,90th percentile makespan,Adjustable robust (Γ = 5),Deterministic,-0.1032,48,16,0.4954,0.4954
+high,90th percentile makespan,Adjustable robust (Γ = 10),Deterministic,-0.3025,48,9,0.02734,0.05566
+high,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 2),-1.004,48,33,0.0001729,0.0006915
+high,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 5),-1.244,48,35,3.647e-06,1.824e-05
+high,90th percentile makespan,Stochastic (SAA),Adjustable robust (Γ = 10),-1.045,48,34,1.71e-06,1.026e-05
+high,Mean start-time deviation,Stochastic (SAA),Deterministic,-0.515,48,34,3.219e-07,2.253e-06
+high,Mean start-time deviation,Adjustable robust (Γ = 2),Deterministic,-0.1294,48,11,0.001953,0.005859
+high,Mean start-time deviation,Adjustable robust (Γ = 5),Deterministic,-0.1131,48,16,0.1928,0.1928
+high,Mean start-time deviation,Adjustable robust (Γ = 10),Deterministic,-0.08475,48,9,0.01172,0.02344
+high,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 2),-0.3855,48,34,9.052e-06,5.431e-05
+high,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 5),-0.4019,48,35,8.434e-05,0.0003374
+high,Mean start-time deviation,Stochastic (SAA),Adjustable robust (Γ = 10),-0.4302,48,34,1.911e-05,9.554e-05

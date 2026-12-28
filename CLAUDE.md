@@ -10,12 +10,14 @@ Topic set by the lecturer: RCPSP with uncertainty. Seed paper: Chakrabortty, Sar
 - Final thesis: Thu 29 Jan 2027, 15:00.
 - Peer review submission: Mon 18 Jan 2027, 23:59. Homework (separate): Thu 7 Jan 2027, 23:59.
 
-## Research question (as on the final slides)
+## Research question (as in the midterm presentation, slide 15)
 How do deterministic, stochastic and robust optimisation compare in terms of scheduling performance
 across different levels of uncertainty, and what trade-offs arise?
-- RQ1: How do the three approaches differ in reliability and planned makespan at low, medium and high duration variability?
-- RQ2: What trade-offs arise between reliability, planned makespan and computational effort?
-Scheduling performance = reliability (on-time probability, expected tardiness) and efficiency (planned and expected makespan).
+- RQ1: How does activity-duration variability influence the relative scheduling performance of the three approaches?
+- RQ2: What trade-offs arise between efficiency, reliability, risk protection and schedule stability across the three approaches?
+Scheduling performance = efficiency (planned and expected makespan), reliability (on-time probability, expected tardiness),
+risk protection (90th percentile makespan) and, as a secondary criterion, schedule stability (start-time deviations).
+Computational effort (computation time) is reported separately as a secondary criterion.
 
 ## Scope
 Single project, single mode, renewable resources, non-preemptive. Only activity durations are uncertain; all other data known.
@@ -24,7 +26,9 @@ Strategy: proactive (one baseline schedule built before the project starts).
 ## Terminology (use exactly these names everywhere: code, plots, paper)
 - Deterministic optimisation: minimise makespan with nominal durations.
 - Stochastic optimisation (SAA): maximise on-time probability over training scenarios. SAA = sample average approximation (Kleywegt et al., 2002). SAA is the solution method, not a separate approach.
-- Robust optimisation (Γ): minimise worst-case makespan within the uncertainty budget Γ (Bertsimas & Sim, 2004).
+- Adjustable robust optimisation (Γ): minimise worst-case makespan within the uncertainty budget Γ (Bertsimas & Sim, 2004;
+  Bruni et al., 2017; Bold & Goerigk, 2021). Order and resource flow are fixed in advance, actual start times adjust.
+  Short form after first use: "robust".
 - Use "baseline schedule", "makespan", "on-time probability", "expected tardiness", "planned makespan",
   "expected makespan", "90th percentile makespan", "budget Γ", "test scenarios", "training scenarios".
 
@@ -36,7 +40,7 @@ Strategy: proactive (one baseline schedule built before the project starts).
 - Execution rule ("railway", Lamas & Demeulemeester, 2016): no activity starts before its planned start;
   actual start = max(planned start, finish of all predecessors including resource-flow predecessors).
 - Deadline*: makespan of the deterministic optimisation + 10%, the same for all approaches.
-- Time limit per instance*: e.g. 20 min (as in Bruni et al., 2017); same limit for stochastic and robust optimisation.
+- Time limit per instance*: e.g. 20 min (as in Bruni et al., 2017); same limit for stochastic and adjustable robust optimisation.
 - Metrics on test scenarios. Primary: on-time probability, expected tardiness, planned makespan.
   Additional: expected makespan, 90th percentile makespan. Secondary: start-time deviations, computation time.
 - Fair comparison: every approach outputs a baseline schedule (planned start times + resource flow) and is evaluated
@@ -48,7 +52,7 @@ B. Deterministic optimisation: CP-SAT (OR-Tools) or time-indexed MILP (Gurobi)*.
 C. Scenario generator with fixed seeds; training and test sets strictly separate.
 D. Simulator: executes a baseline schedule on a scenario with the railway rule; returns the metrics.
 E. Stochastic optimisation (SAA): search over activity lists (serial schedule generation scheme) scored by on-time probability on training scenarios via D.
-F. Robust optimisation (Γ): same search, scored by worst-case makespan under budget Γ (longest path with at most Γ deviations on the fixed order); exact compact MILP (Bold & Goerigk, 2021) only if time allows*.
+F. Adjustable robust optimisation (Γ): same search, scored by worst-case makespan under budget Γ (longest path with at most Γ deviations on the fixed order); exact compact MILP (Bold & Goerigk, 2021) only if time allows*.
 G. Experiment runner: all instances x variability levels x Γ values; results to CSV; tables, a reliability vs planned makespan plot, paired tests (e.g. Wilcoxon).
 
 ## Conventions

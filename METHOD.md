@@ -62,8 +62,10 @@ sample average approximation (Kleywegt et al., 2002) uses the share of 500 *trai
 candidate schedule is executed in all of them. Ties are broken by expected tardiness, then by planned
 makespan.
 
-**Robust optimisation (budget Γ)** minimises the worst-case makespan (Bertsimas & Sim, 2004). In the
-worst case, at most Γ activities take their nominal duration plus an upper deviation, all others take
+**Adjustable robust optimisation (budget Γ)** minimises the worst-case makespan (Bertsimas & Sim, 2004; Bruni
+et al., 2017; Bold & Goerigk, 2021). Adjustable means that the order of activities and the resource flow are
+fixed before the project starts, while the actual start times adjust to the durations. The railway rule does
+not change the worst case, because durations only get longer in it. In the worst case, at most Γ activities take their nominal duration plus an upper deviation, all others take
 their nominal duration. Γ = 0 is the nominal case; a larger Γ gives more protection.
 
 - Upper deviations: √d at low and d at medium variability, the true maxima. Exp(d) has no maximum, so
@@ -103,23 +105,24 @@ Every baseline schedule is executed in the same 1,000 *test scenarios*. They com
 of random numbers and are created only after the schedule is final, so no approach can see them. The
 search settings were checked on a third set, the *validation scenarios*.
 
-| Metric | Meaning |
-|---|---|
-| On-time probability | Share of test scenarios that meet the deadline |
-| Expected tardiness | Average time by which the deadline is missed, 0 if it is met |
-| Planned makespan | Makespan of the baseline schedule with nominal durations |
-| Expected makespan | Average makespan over the test scenarios |
-| 90th percentile makespan | 90% of the test scenarios finish by then |
-| Mean start-time deviation | Average delay of an activity against its planned start |
-| Computation time | For SAA and robust optimisation the search only, without the deterministic optimisation before it |
+| Category | Metric | Meaning |
+|---|---|---|
+| Efficiency | Planned makespan | Makespan of the baseline schedule with nominal durations |
+| Efficiency | Expected makespan | Average makespan over the test scenarios |
+| Reliability | On-time probability | Share of test scenarios that meet the deadline |
+| Reliability | Expected tardiness | Average time by which the deadline is missed, 0 if it is met |
+| Risk protection | 90th percentile makespan | 90% of the test scenarios finish by then |
+| Schedule stability (secondary) | Mean start-time deviation | Average delay of an activity against its planned start |
+| Computational effort (secondary) | Computation time | For SAA and adjustable robust optimisation the search only, without the deterministic optimisation before it |
 
 **Statistical test.** The approaches are compared on the same instances with the two-sided Wilcoxon
 signed-rank test. Instances without a difference are left out of the test and their number is
-reported. The Holm correction accounts for the number of comparisons.
+reported. The Holm correction accounts for the number of comparisons within each metric and level. All metrics except
+the computation time are tested.
 
 ## 5. Limits
 
-- SAA and robust optimisation can only improve the makespan through another order of activities or
+- SAA and adjustable robust optimisation can only improve the makespan through another order of activities or
   another resource flow. Planned makespans therefore differ little, and robust optimisation often returns
   the deterministic schedule. Buffers would not change this: under the railway rule, a later planned
   start never makes the project end earlier. They would only make start times more stable.
@@ -128,4 +131,6 @@ reported. The Holm correction accounts for the number of comparisons.
 - Several resource flows fit the same schedule. One fixed rule is used, not the best flow.
 - Several schedules have the optimal makespan. The deterministic result is the one CP-SAT finds with a
   fixed seed; another one could be more or less reliable.
+- The variability levels follow Ballestín (2007) and use three different distributions. They differ in shape
+  as well as in spread, so a difference between levels is not the effect of the spread alone.
 - Durations are independent. In real projects, causes like bad weather delay several activities at once.

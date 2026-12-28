@@ -1,7 +1,10 @@
-"""Robust optimisation (budget Γ): minimise the worst-case makespan.
+"""Adjustable robust optimisation (budget Γ): minimise the worst-case makespan.
 
 Worst case after Bertsimas & Sim (2004): at most Γ activities take their nominal duration plus
 their upper deviation, all others take their nominal duration.
+
+Adjustable (Bruni et al., 2017; Bold & Goerigk, 2021): the order of activities and the resource
+flow are fixed before the project starts, the actual start times adjust to the durations.
 """
 
 from __future__ import annotations

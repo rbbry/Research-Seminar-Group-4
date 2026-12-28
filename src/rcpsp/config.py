@@ -31,7 +31,7 @@ class ExperimentConfig:
 
     @property
     def search_settings(self) -> SearchSettings:
-        """The same settings for stochastic and robust optimisation."""
+        """The same settings for stochastic and adjustable robust optimisation."""
         return SearchSettings(self.search_schedules, self.search_time_limit_s, self.search_seed)
 
 

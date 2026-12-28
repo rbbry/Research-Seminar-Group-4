@@ -1,6 +1,7 @@
 # Research Seminar Group 4
 
-Compares deterministic optimisation, stochastic optimisation (SAA) and robust optimisation (budget Γ)
+Compares deterministic optimisation, stochastic optimisation (SAA) and adjustable
+robust optimisation (budget Γ)
 for the RCPSP under uncertain activity durations, on PSPLIB J30.
 
 - [CLAUDE.md](CLAUDE.md): project brief, terminology and experimental design
@@ -28,7 +29,7 @@ On Windows, replace the first two lines with `py -m venv .venv` and `.venv\Scrip
 | 1 Data and feasibility | `python scripts/download_data.py` | (writes to `data/`) |
 | 2 Deterministic optimisation | `python scripts/validate_deterministic.py` (`--all`: 480 instances, 2 minutes) | `deterministic_validation.csv`, `deterministic_validation_all.csv` |
 | 3 Scenarios, resource flow, simulator | `pytest tests/test_simulator.py -v` | |
-| 4 SAA and robust optimisation | `python scripts/check_search_effort.py` (3 minutes) | `search_effort.csv` |
+| 4 SAA and adjustable robust optimisation | `python scripts/check_search_effort.py` (3 minutes) | `search_effort.csv` |
 | 5 Experiment | `python scripts/run_experiment.py config/pilot.yaml` | `pilot/runs.csv` |
 | 5 Tables and figures | `python scripts/analyse.py results/pilot` | `pilot/tables/`, `pilot/figures/` |
 

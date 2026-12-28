@@ -1,4 +1,4 @@
-"""Search shared by stochastic optimisation (SAA) and robust optimisation (budget Γ).
+"""Search shared by stochastic optimisation (SAA) and adjustable robust optimisation (budget Γ).
 
 A genetic algorithm over activity lists. The serial SGS turns a list into a schedule with nominal
 durations, build_baseline adds the resource flow, and a score rates the baseline schedule. Only

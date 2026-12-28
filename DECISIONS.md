@@ -18,7 +18,7 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 
 ## To discuss with the supervisor
 
-- **Robust optimisation often returns the deterministic schedule**, in 32 to 42 of 48 instances
+- **Adjustable robust optimisation often returns the deterministic schedule**, in 32 to 42 of 48 instances
   depending on level and Γ (`results/full/`). In an earlier check at medium and high variability
   (1,500 schedules per search), a lower bound proved for about half of these cases that no schedule has
   a better worst case. Only another order of activities or another resource flow can improve the
@@ -26,6 +26,21 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
   earlier.
 - **The 10% deadline is tight.** The on-time probability is about 70% at low, but only 17% to 20% at
   medium and 12% to 14% at high variability, whatever the approach.
+
+## Differences from the midterm presentation
+
+The approaches, the execution rule, the data and the metrics are as presented. These points differ, mostly
+from proposals in the speaker notes.
+
+| Midterm presentation | Implementation | Reason |
+|---|---|---|
+| Example on slide 6: 11 days if B is two days shorter | 12 days | Slide 6 lets activities start early; slide 17 (no early starts) rules it out. |
+| Deadline rounded up to a whole day (notes) | Not rounded | Same margin for short and long projects. For the existing schedules, rounding would raise the on-time probability by 1 to 5 percentage points; SAA stays significantly ahead. |
+| One distribution type with three widths (notes) | Three distributions | As in Ballestín (2007), cited on slide 17. |
+| SAA tie-break: nominal makespan (notes) | Expected tardiness, then planned makespan | Set in the implementation brief; tardiness still separates schedules with equal on-time probability. |
+| Common time limit, for example 20 minutes (notes) | 5,000 schedules each, 60 s safety cap | A count gives the same result on every computer; the cap was never reached. |
+| Optimality gap where available | Deterministic only: all 48 proven optimal | The search for SAA and adjustable robust optimisation is a heuristic without a bound. |
+| Slide 11 highlights simulation-based optimisation | Solved with a genetic algorithm | SAA approximates the objective, a metaheuristic searches for the schedule; slide 11 allows both. |
 
 ## Technical choices
 

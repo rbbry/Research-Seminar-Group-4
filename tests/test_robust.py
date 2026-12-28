@@ -52,6 +52,26 @@ def test_worst_case_of_the_example(example):
     assert worst_case_makespan(baseline, deviations, 6) == 24
 
 
+def test_worst_case_is_the_adjustable_one(random_instance):
+    """Start times that adjust freely give the same worst case as the railway rule.
+
+    Durations only get longer in the worst case, so no activity could start before its planned start.
+    """
+    for seed in range(10):
+        inst = random_instance(n=10, seed=seed)
+        baseline = build_baseline(inst, serial_sgs(inst, range(inst.n), inst.durations))
+        deviations = upper_deviations(inst, "medium", 0.9)
+        for gamma in (1, 3):
+            worst = 0.0
+            for deviating in combinations(range(1, inst.n - 1), gamma):
+                finish = np.zeros(inst.n)
+                for j in baseline.order:  # as early as possible, planned starts are ignored
+                    start = max((finish[i] for i in baseline.predecessors[j]), default=0)
+                    finish[j] = start + inst.durations[j] + (deviations[j] if j in deviating else 0)
+                worst = max(worst, finish[-1])
+            assert worst_case_makespan(baseline, deviations, gamma) == pytest.approx(worst)
+
+
 def test_upper_deviations(example):
     d = np.array(example.durations, dtype=float)
     assert upper_deviations(example, "low", 0.9) == pytest.approx(np.sqrt(d))

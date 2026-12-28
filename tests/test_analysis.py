@@ -25,7 +25,8 @@ def test_tables_on_made_up_numbers():
     """Two instances with invented values, only to check the arithmetic."""
     rows = []
     for label, probabilities in {"Deterministic": (0.2, 0.4), "Stochastic (SAA)": (0.3, 0.6),
-                                 "Robust (Γ = 10)": (0.2, 0.5), "Robust (Γ = 2)": (0.2, 0.4)}.items():
+                                 "Adjustable robust (Γ = 10)": (0.2, 0.5),
+                                 "Adjustable robust (Γ = 2)": (0.2, 0.4)}.items():
         for name, p in zip(("a", "b"), probabilities):
             rows.append({"instance": name, "level": "low", "label": label, "on_time_probability": p,
                          "expected_tardiness": 1, "planned_makespan": 10, "expected_makespan": 11,
@@ -34,8 +35,9 @@ def test_tables_on_made_up_numbers():
     runs = pd.DataFrame(rows)
     table = summary_table(runs, "low")
     assert table.loc["Stochastic (SAA)", "On-time probability"] == pytest.approx(0.45)
-    assert table.loc["Robust (Γ = 10)", "Same schedule as deterministic"] == 1
+    assert table.loc["Adjustable robust (Γ = 10)", "Same schedule as deterministic"] == 1
     tests = wilcoxon_table(runs)
-    assert len(tests) == 3 * 5  # three metrics, five comparisons
-    assert list(tests["First"][:3]) == ["Stochastic (SAA)", "Robust (Γ = 2)", "Robust (Γ = 10)"]
+    assert len(tests) == 6 * 5  # six metrics, five comparisons
+    assert list(tests["First"][:3]) == [
+        "Stochastic (SAA)", "Adjustable robust (Γ = 2)", "Adjustable robust (Γ = 10)"]
     assert tests["Mean difference"][0] == pytest.approx(0.15)

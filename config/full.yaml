@@ -2,7 +2,7 @@
 instances: one_per_setting    # j301_1, j302_1, ..., j3048_1
 levels: [low, medium, high]
 
-gammas: [2, 5, 10]            # budget Γ of the robust optimisation
+gammas: [2, 5, 10]            # budget Γ of the adjustable robust optimisation
 high_quantile: 0.9            # upper deviation at high variability: quantile of Exp(d)
 
 deadline_margin: 0.10         # deadline = makespan of the deterministic optimisation + 10%
@@ -13,6 +13,6 @@ scenario_seed: 2026
 deterministic_time_limit_s: 60
 deterministic_seed: 1
 
-search_schedules: 5000        # search budget, the same for SAA and robust optimisation
+search_schedules: 5000        # search budget, the same for SAA and adjustable robust optimisation
 search_time_limit_s: 60       # safety cap; a warning appears if it is ever reached
 search_seed: 1
