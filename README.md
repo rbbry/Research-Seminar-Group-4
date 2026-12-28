@@ -57,9 +57,10 @@ different schedules, please report it.
 | `figures/on_time_probability_vs_deadline` | On-time probability for deadlines of 0% to 100% above the deterministic makespan (PNG and PDF) |
 
 Everything in `tables/` and `figures/` is created by `scripts/analyse.py`. The full experiment uses
-`config/full.yaml` instead of `config/pilot.yaml`; it has not been run yet.
+`config/full.yaml` instead of `config/pilot.yaml` and takes about 4 minutes on 4 cores.
 
 ## Status
 
-All five phases are built. The pilot is done; the full experiment waits for the group's decisions on
-the open items in [DECISIONS.md](DECISIONS.md).
+All five phases are built. The pilot (`results/pilot/`) and the full experiment (`results/full/`, 48
+instances, three variability levels) are done. Points to discuss with the supervisor are in
+[DECISIONS.md](DECISIONS.md).

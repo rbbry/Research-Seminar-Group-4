@@ -13,23 +13,18 @@ Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be
 | Extra plot: on-time probability vs deadline margin | Planned makespans barely differ, because all approaches plan with nominal durations. |
 | Training scenarios: 500 | Confirmed 28 Dec 2026. Overfits less than 100, little extra time (`results/search_effort.csv`). |
 | Budget Γ: 2, 5, 10 | Confirmed 28 Dec 2026. Low, medium and high protection for 30 activities. |
-
-## Open: proposed defaults for the full experiment
-
-| Item | Proposal | Reason |
-|---|---|---|
-| Number of instances | 48 | One per J30 parameter setting, so all settings count equally. |
-| Deadline margin | 10% (used in the pilot) | Default in `CLAUDE.md`; at high variability it is very tight, so ask the supervisor. |
+| Full experiment: 48 instances, `j301_1` to `j3048_1` | Confirmed 28 Dec 2026. One per J30 parameter setting, so all settings count equally. |
+| Deadline margin: 10% | Confirmed 28 Dec 2026 for the full run. Default in `CLAUDE.md`; the supervisor may still prefer another one. |
 
 ## To discuss with the supervisor
 
-- **Robust optimisation often returns the deterministic schedule.** In a check on 48 instances at medium
-  and high variability (1,500 schedules per search), this happened in 32 to 42 instances, depending on
-  level and Γ. In about half of these cases a lower bound proves that no schedule has a better worst
-  case. All approaches plan with nominal durations, so robust optimisation can only change the order of
-  activities, not add buffers.
-- **The 10% deadline is tight.** At medium and high variability most scenarios are late with every
-  approach (`results/search_effort.csv`).
+- **Robust optimisation often returns the deterministic schedule**, in 32 to 42 of 48 instances
+  depending on level and Γ (`results/full/`). In an earlier check at medium and high variability
+  (1,500 schedules per search), a lower bound proved for about half of these cases that no schedule has
+  a better worst case. All approaches plan with nominal durations, so robust optimisation can only
+  change the order of activities, not add buffers.
+- **The 10% deadline is tight.** The on-time probability is about 70% at low, but only 17% to 20% at
+  medium and 12% to 14% at high variability, whatever the approach.
 
 ## Technical choices
 

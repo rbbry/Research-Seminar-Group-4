@@ -23,8 +23,9 @@ def analyse(folder: Path) -> None:
         table.round(4).to_csv(tables / f"summary_{level}.csv")
         print(f"\n{level.capitalize()} variability, averages\n{table.round(3).T.to_string()}")
     tests = wilcoxon_table(runs)
-    tests.round(6).to_csv(tables / "wilcoxon.csv", index=False)
-    print(f"\nWilcoxon signed-rank tests\n{tests.round(4).to_string(index=False)}")
+    # Significant digits instead of decimals, so that very small p-values do not become 0.
+    tests.to_csv(tables / "wilcoxon.csv", index=False, float_format="%.4g")
+    print(f"\nWilcoxon signed-rank tests\n{tests.to_string(index=False, float_format="{:.3g}".format)}")
     if runs["instance"].nunique() < 6:
         print("NOTE: with fewer than 6 instances no two-sided test can reach p < 0.05.")
     reliability_vs_planned_makespan(runs, folder / "figures")

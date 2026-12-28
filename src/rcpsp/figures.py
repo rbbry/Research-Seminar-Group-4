@@ -107,7 +107,7 @@ def on_time_vs_deadline(runs: pd.DataFrame, deadline_margin: float, folder: Path
         top.yaxis.set_major_formatter(PercentFormatter(1))
         top.set_title(f"{level.capitalize()} variability", loc="left")
         bottom.xaxis.set_major_formatter(PercentFormatter(100))
-        bottom.set_xlabel("Deadline margin on the deterministic makespan")
+        bottom.set_xlabel("Deadline margin")
     axes[0][0].set_ylabel("On-time probability")
     axes[1][0].set_ylabel("Difference to deterministic\n(percentage points)")
     handles, labels = axes[0][0].get_legend_handles_labels()

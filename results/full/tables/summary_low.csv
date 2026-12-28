@@ -1,0 +1,6 @@
+Approach,On-time probability,Expected tardiness,Planned makespan,Expected makespan,90th percentile makespan,Mean start-time deviation,Computation time (s),Same schedule as deterministic,Instances
+Deterministic,0.6709,0.7338,58.3333,62.8004,66.6668,2.0121,0.2748,48,48
+Stochastic (SAA),0.7281,0.5656,58.4583,62.3566,66.1814,1.844,1.4833,17,48
+Robust (Γ = 2),0.6807,0.7011,58.3333,62.7161,66.5728,1.9868,1.2186,42,48
+Robust (Γ = 5),0.6818,0.6937,58.3333,62.717,66.5569,1.9712,1.2256,38,48
+Robust (Γ = 10),0.6917,0.6695,58.4167,62.645,66.4864,1.9195,1.2341,32,48
