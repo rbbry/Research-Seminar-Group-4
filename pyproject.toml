@@ -5,9 +5,9 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rcpsp"
 version = "0.1.0"
-description = "RCPSP under uncertain activity durations: deterministic, stochastic and robust scheduling"
+description = "Baseline schedules for the RCPSP under uncertain activity durations"
 requires-python = ">=3.11"
-dependencies = ["ortools==9.15.6755", "numpy>=2.0", "pandas>=2.2"]
+dependencies = []  # added in the phase that first needs them
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

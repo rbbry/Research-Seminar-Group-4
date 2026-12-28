@@ -1,0 +1,29 @@
+# Decisions
+
+Design decisions that `CLAUDE.md` leaves open (items marked *) or that had to be made on the way.
+
+## Decided
+
+| Decision | Reason |
+|---|---|
+| Solver: OR-Tools CP-SAT | Free, no licence needed, strong on scheduling problems. |
+| Hand-made example: 12, 12, 14 with the railway rule | E is planned for day 7 and may not start earlier; 11 only results without planned start times. |
+| Search budget: 5,000 generated schedules, time limit as a safety cap, same for SAA and Γ | A pure time limit would give different results on different computers. |
+| Upper deviations: low √d, medium d, high 90% quantile of Exp(d) | Low and medium have a true maximum; Exp(d) has none, so a quantile replaces it. |
+| Extra plot: on-time probability vs deadline margin | Planned makespans barely differ, because all approaches plan with nominal durations. |
+
+## Open: proposed defaults, not used before the group agrees
+
+| Item | Proposal | Reason |
+|---|---|---|
+| Number of training scenarios | 500 | A first check on separate validation scenarios was slightly better than with 100, at little extra time. |
+| Budget Γ | 2, 5, 10 | Low, medium and high protection for 30 activities. |
+| Number of instances | 48 | One per J30 parameter setting, so all settings count equally. |
+| Deadline margin | 10% | Default in `CLAUDE.md`; at high variability it is very tight, so ask the supervisor. |
+
+## Technical choices
+
+| Choice | Reason |
+|---|---|
+| Activities are numbered from 0 (PSPLIB job 1 is activity 0) | Matches Python lists; the dummies are the first and the last activity. |
+| PSPLIB files are downloaded, not stored in the repository | They are not ours to publish; checksums make sure everyone uses the same files. |

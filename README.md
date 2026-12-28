@@ -1,12 +1,14 @@
 # Research Seminar Group 4
 
-Deterministic, stochastic (SAA) and robust (Γ) optimisation for the RCPSP under uncertain activity
-durations, compared on PSPLIB J30. The research question and design are in [CLAUDE.md](CLAUDE.md);
-what is still to be decided is in [docs/decisions.md](docs/decisions.md).
+Compares deterministic optimisation, stochastic optimisation (SAA) and robust optimisation (budget Γ)
+for the RCPSP under uncertain activity durations, on PSPLIB J30.
+
+- [CLAUDE.md](CLAUDE.md): project brief, terminology and experimental design
+- [DECISIONS.md](DECISIONS.md): design decisions and what is still open
 
 ## Setup
 
-Needs Python 3.11 or newer. On macOS/Linux:
+Needs Python 3.11 or newer. On macOS or Linux:
 
 ```bash
 python3 -m venv .venv
@@ -18,32 +20,14 @@ pytest
 
 On Windows, replace the first two lines with `py -m venv .venv` and `.venv\Scripts\activate`.
 
-## Run
+## Status
 
-```bash
-python scripts/run_deterministic.py --limit 20   # quick look
-python scripts/run_deterministic.py              # all 480 instances, about 2 minutes
-python scripts/deadline_sensitivity.py           # how much room the deadline leaves
-python scripts/search_effort.py                  # how much search effort is enough
-python scripts/run_experiment.py --limit 4       # all three approaches, quick look
-python scripts/run_experiment.py                 # all three approaches, 48 instances
-```
-
-Settings are in `config.toml`; results are written to `results/`.
-
-## Where things are
-
-Letters refer to the implementation plan in CLAUDE.md.
-
-| Step | File | Status |
+| Phase | Content | Status |
 |---|---|---|
-| A. Parser, feasibility checks | `src/rcpsp/instance.py`, `src/rcpsp/baseline.py` | done |
-| B. Deterministic optimisation | `src/rcpsp/deterministic.py` | done, matches all 480 published optima |
-| C. Scenario generator | `src/rcpsp/scenarios.py` | done |
-| D. Simulator and metrics | `src/rcpsp/simulate.py` | done |
-| E. Stochastic optimisation (SAA) | `src/rcpsp/search.py`, `src/rcpsp/stochastic.py` | done |
-| F. Robust optimisation (Γ) | `src/rcpsp/search.py`, `src/rcpsp/robust.py` | done (no exact MILP) |
-| G. Experiment runner | `scripts/run_experiment.py` | works, pilot run in progress |
-| G. Plots and paired tests | | open |
+| 1 | Data and feasibility: `instance.py`, `feasibility.py` | done |
+| 2 | Deterministic optimisation | next |
+| 3 | Scenarios, resource flow and simulator | |
+| 4 | Stochastic optimisation (SAA) and robust optimisation (budget Γ) | |
+| 5 | Experiment runner and evaluation | |
 
-E and F use the same genetic algorithm (`search.py`) and differ only in how a schedule is scored.
+An earlier draft of phases 2 to 5 is in the git history (commit `2928042`).

@@ -1,1 +1,1 @@
-"""RCPSP under uncertain activity durations."""
+"""Baseline schedules for the RCPSP under uncertain activity durations."""
